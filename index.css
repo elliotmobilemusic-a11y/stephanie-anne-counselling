@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    font-feature-settings: 'kern' 1;
+    background-image:
+      radial-gradient(circle at top right, rgba(241, 206, 184, 0.22), transparent 28%),
+      radial-gradient(circle at top left, rgba(195, 201, 179, 0.2), transparent 24%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-ink;
+    letter-spacing: 0;
+  }
+
+  p {
+    @apply leading-relaxed;
+  }
+
+  ::selection {
+    @apply bg-peach text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-forest ring-offset-4 ring-offset-cream;
+  }
+
+  img {
+    @apply block;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full
+           bg-forest px-7 py-3.5 text-sm font-semibold text-white
+           shadow-[0_14px_34px_rgba(66,83,64,0.18)]
+           transition-all duration-200
+           hover:bg-forest-hover hover:shadow-[0_18px_40px_rgba(66,83,64,0.24)] hover:-translate-y-0.5
+           focus-visible:ring-forest
+           active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full
+           border border-border bg-cream/90 px-7 py-3.5 text-sm font-semibold text-ink
+           shadow-[0_8px_20px_rgba(48,59,48,0.04)]
+           transition-all duration-200
+           hover:border-forest hover:bg-peach-wash hover:text-forest hover:-translate-y-0.5
+           focus-visible:ring-forest
+           active:translate-y-0;
+  }
+
+  .section-label {
+    @apply font-sans text-xs font-bold text-forest uppercase tracking-[0.18em];
+  }
+
+  .section-heading {
+    @apply font-serif text-4xl sm:text-5xl font-semibold text-ink leading-[1.05];
+  }
+
+  .section-subheading {
+    @apply font-sans text-base sm:text-lg text-muted leading-relaxed;
+  }
+
+  .card {
+    @apply rounded-[1.5rem] border border-border/90 bg-surface p-6
+           shadow-[0_20px_60px_rgba(48,59,48,0.055)]
+           transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_24px_68px_rgba(48,59,48,0.08)];
+  }
+
+  .soft-panel {
+    @apply rounded-[1.75rem] border border-border/80 bg-surface/80 backdrop-blur-sm;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl border border-field-border/75 bg-surface px-4 py-3.5
+           font-sans text-sm text-ink placeholder:text-muted
+           transition duration-200
+           focus:border-forest focus:outline-none focus:ring-2 focus:ring-forest/25;
+  }
+
+  .input-label {
+    @apply mb-1.5 block font-sans text-sm font-semibold text-ink;
+  }
+}
+
+@layer utilities {
+  img {
+    transition: opacity 0.4s ease;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
